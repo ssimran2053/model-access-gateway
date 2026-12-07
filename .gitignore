@@ -1,0 +1,9 @@
+# Build output
+*.class
+out/
+
+# OS / IDE
+.DS_Store
+.idea/
+*.iml
+.vscode/
