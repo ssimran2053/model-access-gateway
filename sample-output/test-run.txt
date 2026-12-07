@@ -1,0 +1,43 @@
+== registered caller (alice)
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+Content-Length: 26
+Connection: close
+
+How does that affect you?
+
+== default-tier caller (no WHOIS record), 5 sequential attempts (limit 3):
+200 200 200 429 429 
+== 20 concurrent requests from one new default-tier user (expect exactly 3 allowed):
+      3 200
+     17 429
+== GET /chat:
+HTTP/1.1 405 Method Not Allowed
+Content-Type: text/plain; charset=utf-8
+Content-Length: 20
+Connection: close
+Allow: POST
+
+== POST /other:
+404
+== bad user id:
+Missing or invalid X-User-ID
+== wrong content type:
+Unsupported Content-Type
+== bare LF framing:
+HTTP/1.1 400 Bad Request
+Content-Type: text/plain; charset=utf-8
+Content-Length: 39
+Connection: close
+
+bare line feed without carriage return
+== HTTP/1.0:
+Unsupported HTTP version
+== registered-test (REGISTERED tier), 12 sequential attempts (limit 10):
+200 200 200 200 200 200 200 200 200 200 429 429 
+== Redis stopped, one request:
+HTTP/1.1 502 Bad Gateway
+A backend service failed.
+== gateway stderr:
+GATEWAY_READY http://127.0.0.1:8080/chat model=local-eliza
+Gateway request failed: Connection refused (connect failed)
