@@ -38,10 +38,17 @@ git clone https://github.com/ssimran2053/model-access-gateway.git
 cd model-access-gateway
 
 # Terminal 1: start the four provided backend services
-./start.sh
+./start.sh        # needs bash 4.3+ (see the macOS note below)
 
 # Terminal 2: start the gateway on http://127.0.0.1:8080/chat
 java Gateway.java
+```
+
+**macOS note:** the provided `start.sh` ends with `wait -n`, which needs bash 4.3 or newer. macOS ships bash 3.2, where `wait -n` fails and the services stop right after starting. Install a newer bash and run the script with it:
+
+```bash
+brew install bash
+"$(brew --prefix)/bin/bash" start.sh
 ```
 
 Then send requests:
